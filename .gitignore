@@ -1,0 +1,21 @@
+# Виртуальные окружения Python (исключаем их!)
+pdf-ocr-env/
+shitHTML/
+venv/
+env/
+.venv/
+
+# Кэш Python
+__pycache__/
+*.pyc
+
+# Настройки редакторов кода
+.idea/
+.vscode/
+
+*.pdf
+*.xlsx
+*.db
+*.json
+*.csv
+*.docx

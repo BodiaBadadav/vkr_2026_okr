@@ -1,0 +1,44 @@
+# Git
+.git
+.gitignore
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Виртуальные окружения
+venv/
+ENV/
+env/
+.venv/
+
+# Результаты работы (не нужны в образе)
+*.pdf
+*.xlsx
+*.png
+extracted_tables/
+excel_results/
+uploads/
+results/
+
+# Логи и конфиги
+*.log
+.env
+*.key

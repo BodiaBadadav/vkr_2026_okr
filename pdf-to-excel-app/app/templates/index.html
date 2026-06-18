@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF-to-Excel Converter</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-left">
+                <div class="logo">
+                    <img src="{{ url_for('static', filename='img/logo.svg') }}" alt="PDF to Excel" class="icon-sm">
+                    <span>PDF-to-Excel</span>
+                </div>
+                <div class="user-info">
+                    <span class="user-name" id="userNameDisplay"></span>
+                    <a href="/logout" class="btn-logout">Выйти</a>
+                </div>
+            </div>
+            <nav class="nav-links">
+                <a href="#" class="nav-link active" data-tab="converter">Конвертер</a>
+                <a href="#" class="nav-link" data-tab="history">История</a>
+                <button id="themeToggle" class="theme-toggle" aria-label="Переключить тему">
+                    <img src="{{ url_for('static', filename='img/sun.svg') }}" alt="Светлая тема" class="theme-icon-sun">
+                    <img src="{{ url_for('static', filename='img/moon.svg') }}" alt="Тёмная тема" class="theme-icon-moon">
+                </button>
+            </nav>
+        </header>
+
+        <main class="app-main">
+            <!-- ВКЛАДКА: КОНВЕРТЕР -->
+            <section id="tab-converter" class="tab-content active">
+                <div class="converter-grid">
+                    <!-- Левая колонка: загрузка + инструкции (друг под другом) -->
+                    <div class="converter-left">
+                        <div class="upload-section">
+                            <h1>Конвертация таблиц из PDF</h1>
+                            <p class="subtitle">Загрузите файл - система извлечёт таблицы и сохранит их в Excel</p>
+
+                            <form id="uploadForm" class="upload-form">
+                                <label class="upload-area" for="fileInput">
+                                    <img src="{{ url_for('static', filename='img/upload.svg') }}" alt="Загрузка" class="icon-lg upload-icon">
+                                    <div class="upload-text">
+                                        <strong>Нажмите или перетащите PDF-файл</strong>
+                                        <span>Максимальный размер: 200 МБ</span>
+                                    </div>
+                                    <input type="file" id="fileInput" name="file" accept=".pdf" required>
+                                </label>
+
+                                <div id="fileInfo" class="file-info hidden">
+                                    <span id="fileName"></span>
+                                    <button type="button" id="clearFile" class="btn-icon">&times;</button>
+                                </div>
+
+                                <div class="buttons-row">
+                                    <button type="submit" class="btn btn-primary" id="submitBtn">
+                                        <span class="btn-text">
+                                            <img src="{{ url_for('static', filename='img/rocket.svg') }}" alt="Запуск" class="icon-sm">
+                                            Обработать файл
+                                        </span>
+                                        <span class="btn-loader hidden">
+                                            <img src="{{ url_for('static', filename='img/hourglass.svg') }}" alt="Ожидание" class="icon-sm">
+                                            Обработка...
+                                        </span>
+                                    </button>
+
+                                    <button type="button" class="btn btn-danger hidden" id="stopBtn">
+                                        <img src="{{ url_for('static', filename='img/error.svg') }}" alt="Стоп" class="icon-sm">
+                                        Остановить
+                                    </button>
+                                </div>
+
+                                <div id="loader" class="loader-container hidden">
+                                    <div class="spinner"></div>
+                                    <span class="loader-text">Распознавание таблиц...</span>
+                                </div>
+                            </form>
+
+                            <div id="status" class="status-message hidden"></div>
+                            <div id="results" class="results-section hidden">
+                                <h3>Результаты</h3>
+                                <div id="resultsList" class="results-list"></div>
+                            </div>
+                        </div>
+
+                        <!-- Инструкции под блоком загрузки -->
+                        <div class="info-card">
+                            <h4>
+                                <img src="{{ url_for('static', filename='img/info.svg') }}" alt="Инструкция" class="icon-sm">
+                                Как пользоваться
+                            </h4>
+                            <ol class="instruction-list">
+                                <li><strong>Выберите файл:</strong> нажмите на область загрузки и выберите PDF-документ, либо перетащите его мышкой.</li>
+                                <li><strong>Нажмите «Обработать файл»:</strong> начнётся распознавание таблиц. Это может занять время - дождитесь завершения, не закрывая страницу.</li>
+                                <li><strong>Скачайте результат:</strong> когда обработка закончится, появится кнопка для скачивания готового Excel-файла.</li>
+                                <li><strong>Проверьте данные:</strong> откройте файл в Excel и сверьте таблицы с оригиналом. При необходимости поправьте отдельные ячейки вручную.</li>
+                            </ol>
+                        </div>
+
+                        <div class="info-card info-card-note">
+                            <h4>
+                                <img src="{{ url_for('static', filename='img/info.svg') }}" alt="Подсказка" class="icon-sm">
+                                Полезно знать
+                            </h4>
+                            <p class="instruction-note">Чем чётче скан, тем точнее распознавание. Все обработанные файлы сохраняются во вкладке «История» - туда можно вернуться позже.</p>
+                        </div>
+                    </div>
+
+                    <!-- Правая колонка: зарезервирована -->
+                    <div class="converter-right"></div>
+                </div>
+            </section>
+
+            <!-- ВКЛАДКА: ИСТОРИЯ -->
+            <section id="tab-history" class="tab-content">
+                <div class="upload-section">
+                    <div class="history-header">
+                        <h1>
+                            <img src="{{ url_for('static', filename='img/history.svg') }}" alt="История" class="icon-sm">
+                            История конвертаций
+                        </h1>
+                        <button id="clearHistory" class="btn btn-secondary">
+                            <img src="{{ url_for('static', filename='img/trash.svg') }}" alt="Очистить" class="icon-sm">
+                            Очистить всё
+                        </button>
+                    </div>
+
+                    <div class="history-table-wrapper">
+                        <table class="history-table">
+                            <thead>
+                                <tr>
+                                    <th>Файл</th>
+                                    <th>Дата</th>
+                                    <th>Статус</th>
+                                    <th>Таблиц</th>
+                                    <th>Время</th>
+                                    <th>Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody id="historyList"></tbody>
+                        </table>
+                        <div id="emptyHistory" class="empty-state" style="display:none;">
+                            <p>История пуста. Загрузите первый файл!</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <span>PDF-to-Excel Converter v13.4</span>
+            <span>•</span>
+            <a href="/health" target="_blank">Статус сервиса</a>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}?v=10"></script>
+</body>
+</html>

@@ -1,0 +1,971 @@
+/* ===== Сброс и базовые стили ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ===== ПЕРЕМЕННЫЕ: СВЕТЛАЯ ТЕМА ===== */
+:root {
+    /* Основной бирюзовый акцент */
+    --color-primary:        #00B5C6;
+    --color-primary-hover:  #0099A8;
+    --color-primary-press:  #008291;
+    --color-primary-light:  #E6F9FB;
+    --color-primary-shadow: rgba(0, 181, 198, 0.3);
+
+    /* Семантические цвета */
+    --color-secondary:      #64748B;
+    --color-success:        #10B981;
+    --color-success-bg:     #D1FAE5;
+    --color-success-text:   #065F46;
+    --color-success-border: #6EE7B7;
+    --color-warning:        #F59E0B;
+    --color-warning-bg:     #FEF3C7;
+    --color-warning-text:   #92400E;
+    --color-warning-border: #FCD34D;
+    --color-error:          #EF4444;
+    --color-error-bg:       #FEE2E2;
+    --color-error-text:     #991B1B;
+    --color-error-border:   #FCA5A5;
+
+    /* Поверхности */
+    --color-bg:      #F8FAFC;
+    --color-bg-alt:  #F1F5F9;
+    --color-surface: #FFFFFF;
+
+    /* Текст */
+    --color-text:       #1E293B;
+    --color-text-muted: #64748B;
+    --color-text-light: #94A3B8;
+
+    /* Границы */
+    --color-border:       #E2E8F0;
+    --color-border-light: #CBD5E1;
+
+    /* Размеры */
+    --border-radius: 12px;
+    --shadow-sm:  0 1px 3px rgba(0,0,0,0.05);
+    --shadow-md:  0 4px 6px -1px rgba(0,0,0,0.08);
+    --shadow-lg:  0 10px 15px -3px rgba(0,0,0,0.1);
+    --transition: all 0.2s ease;
+    /* Единый цвет для второстепенного текста */
+    --color-body-text: #475569;
+
+    /* Типографическая шкала:
+       --font-size-h1   = 18pt Word ≈ 1.5rem  — заголовки, логотип
+       --font-size-body = 14pt Word ≈ 1.1rem  — весь основной текст */
+    --font-size-h1:   1.3rem;
+    --font-size-body: 1.0rem;
+}
+
+/* ===== ТЁМНАЯ ТЕМА ===== */
+[data-theme="dark"] {
+    /* Бирюзовый акцент в тёмной теме — насыщенный, белый текст чётко читается */
+    --color-primary:        #0891B2;
+    --color-primary-hover:  #0E7490;
+    --color-primary-press:  #155E75;
+    --color-primary-light:  #0C2F38;
+    --color-primary-shadow: rgba(8, 145, 178, 0.3);
+
+    --color-secondary:      #94A3B8;
+    --color-body-text: #A8BCCF;
+
+    /* Статусы в тёмной теме: прозрачный фон + цветная рамка — читаемо и современно */
+    --color-success:        #34D399;
+    --color-success-bg:     rgba(52, 211, 153, 0.12);
+    --color-success-text:   #34D399;
+    --color-success-border: rgba(52, 211, 153, 0.4);
+
+    --color-warning:        #FBBF24;
+    --color-warning-bg:     rgba(251, 191, 36, 0.12);
+    --color-warning-text:   #FBBF24;
+    --color-warning-border: rgba(251, 191, 36, 0.4);
+
+    --color-error:          #F87171;
+    --color-error-bg:       rgba(248, 113, 113, 0.12);
+    --color-error-text:     #F87171;
+    --color-error-border:   rgba(248, 113, 113, 0.4);
+
+    /* Фоны: три уровня с заметным контрастом между ними */
+    --color-bg:      #0B1120;   /* самый тёмный — страница */
+    --color-bg-alt:  #162032;   /* средний — альтернативный фон */
+    --color-surface: #1C2B3F;   /* светлее — карточки, шапка */
+
+    /* Текст: три уровня яркости для иерархии */
+    --color-text:       #E2E8F0;   /* основной — почти белый */
+    --color-text-muted: #94A3B8;   /* второстепенный — серо-голубой */
+    --color-text-light: #64748B;   /* слабый — только для мелких подписей */
+
+    /* Границы: видимые, но не кричащие */
+    --color-border:       #2D3E52;
+    --color-border-light: #3D5068;
+
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.4);
+    --shadow-md: 0 4px 8px rgba(0,0,0,0.5);
+    --shadow-lg: 0 10px 20px rgba(0,0,0,0.6);
+}
+
+/* ===== БАЗОВЫЕ СТИЛИ ===== */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.6;
+    min-height: 100vh;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ===== СКРОЛЛБАР ===== */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--color-bg-alt); }
+::-webkit-scrollbar-thumb { background: var(--color-border-light); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-text-light); }
+
+/* ===== КОНТЕЙНЕР ===== */
+.app-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* ===== ШАПКА ===== */
+.app-header {
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: var(--font-size-h1);
+    font-weight: 700;
+    color: var(--color-primary);
+    display: flex;
+    align-items: center;
+}
+.logo img { margin-right: 10px; }
+
+.nav-links { display: flex; gap: 1.5rem; align-items: center; }
+.nav-link {
+    color: var(--color-text-muted);
+    text-decoration: none;
+    font-size: var(--font-size-h1);
+    font-weight: 500;
+    transition: var(--transition);
+}
+.nav-link:hover  { color: var(--color-primary); }
+.nav-link.active { color: var(--color-primary); font-weight: 700; }
+
+/* ===== ОСНОВНОЙ КОНТЕНТ ===== */
+.app-main {
+    flex: 1;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem;
+    box-sizing: border-box;
+}
+
+/* ===== РАСКЛАДКА КОНВЕРТЕРА ===== */
+.converter-grid { display: block; }
+
+.converter-left {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.converter-right { display: none; }
+
+/* ===== БЛОК ЗАГРУЗКИ ===== */
+.upload-section {
+    background: var(--color-surface);
+    border-radius: var(--border-radius);
+    padding: 2.5rem;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--color-border);
+}
+/* Равные отступы вокруг блока загрузки */
+.upload-section .upload-form {
+    padding-bottom: 0.5rem;
+}
+
+.upload-section h1 {
+    font-size: var(--font-size-h1);
+    font-weight: 700;
+    color: var(--color-text);
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.01em;
+}
+
+.subtitle {
+    color: var(--color-body-text);
+    font-size: var(--font-size-body);
+    margin-bottom: 2rem;
+}
+
+/* ===== ФОРМА ЗАГРУЗКИ ===== */
+.upload-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.upload-area {
+    border: 2px dashed var(--color-border-light);
+    border-radius: var(--border-radius);
+    padding: 3rem 2rem;
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    background: var(--color-bg);
+}
+.upload-area:hover, .upload-area.dragover {
+    border-color: var(--color-primary);
+    background: var(--color-primary-light);
+}
+
+.upload-icon { margin-bottom: 4px; margin-right: 0; opacity: 0.6; }
+.upload-text strong {
+    display: block;
+    font-size: var(--font-size-body);
+    font-weight: 600;
+    color: var(--color-text);
+    margin-bottom: 0.25rem;
+}
+.upload-text span {
+    color: var(--color-body-text);
+    font-size: var(--font-size-body);
+}
+
+#fileInput { display: none; }
+
+/* Полоска с именем выбранного файла */
+.file-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    background: var(--color-bg-alt);
+    border-radius: 8px;
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    font-weight: 500;
+    margin: 0;
+}
+.file-info.hidden { display: none; }
+
+.btn-icon {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: var(--color-text-light);
+    transition: var(--transition);
+    line-height: 1;
+}
+.btn-icon:hover { color: var(--color-error); }
+
+/* ===== КНОПКИ ===== */
+.buttons-row {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    padding: 0.5rem 0;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.875rem 2rem;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: var(--font-size-body);
+    cursor: pointer;
+    transition: var(--transition);
+    text-decoration: none;
+}
+
+/* Главная кнопка — бирюзовая */
+.btn-primary {
+    background: var(--color-primary);
+    color: #ffffff;
+    border-color: var(--color-primary);
+    box-shadow: 0 4px 6px -1px var(--color-primary-shadow);
+}
+.btn-primary:hover {
+    background: var(--color-primary-hover);
+    border-color: var(--color-primary-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 10px -2px var(--color-primary-shadow);
+}
+.btn-primary:active {
+    background: var(--color-primary-press);
+    transform: translateY(0);
+}
+.btn-primary:disabled {
+    background: var(--color-secondary);
+    border-color: var(--color-secondary);
+    box-shadow: none;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Вторичная кнопка — контурная бирюзовая */
+.btn-secondary {
+    background: var(--color-surface);
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+.btn-secondary:hover {
+    background: var(--color-primary-light);
+    transform: translateY(-1px);
+}
+
+.btn-loader { display: none; }
+.btn.loading .btn-text   { display: none; }
+.btn.loading .btn-loader { display: inline-flex; align-items: center; gap: 0.5rem; }
+
+/* Кнопка Остановить */
+.btn-danger {
+    background: var(--color-error-bg) !important;
+    color: var(--color-error) !important;
+    border: 2px solid var(--color-error) !important;
+    box-shadow: none !important;
+}
+.btn-danger:hover {
+    background: var(--color-error) !important;
+    color: #ffffff !important;
+}
+.btn-danger img { filter: none !important; }
+/* В тёмной теме кнопка остановить — чёткий красный контур */
+[data-theme="dark"] .btn-danger {
+    background: rgba(248, 113, 113, 0.15) !important;
+    color: #F87171 !important;
+    border-color: #F87171 !important;
+}
+[data-theme="dark"] .btn-danger:hover {
+    background: #F87171 !important;
+    color: #ffffff !important;
+}
+
+/* ===== СТАТУС ===== */
+.status-message {
+    padding: 1rem 1.25rem;
+    border-radius: 10px;
+    margin: 1.5rem 0 0 0;
+    font-weight: 500;
+    text-align: center;
+}
+.status-message.hidden { display: none; }
+.status-message.success    { background: var(--color-success-bg);  color: var(--color-success-text);  border: 1px solid var(--color-success-border); }
+.status-message.error      { background: var(--color-error-bg);    color: var(--color-error-text);    border: 1px solid var(--color-error-border); }
+.status-message.processing { background: var(--color-warning-bg);  color: var(--color-warning-text);  border: 1px solid var(--color-warning-border); }
+/* В тёмной теме статус-сообщения также используют border-стиль через переменные */
+
+/* ===== РЕЗУЛЬТАТЫ ===== */
+.results-section { margin-top: 1.5rem; }
+.results-section.hidden { display: none; }
+.results-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+.result-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: var(--color-bg-alt);
+    border-radius: 10px;
+    border: 1px solid var(--color-border);
+}
+.result-item .file-name {
+    display: inline-flex;
+    align-items: center;
+    font-weight: 500;
+    color: var(--color-text);
+}
+/* Кнопка скачать в результатах — такая же как "Обработать файл" */
+.result-item .btn-secondary {
+    min-width: auto;
+    padding: 0.6rem 1.25rem;
+    font-size: var(--font-size-body);
+    flex-shrink: 0;
+    background: var(--color-primary);
+    color: #ffffff;
+    border-color: var(--color-primary);
+    box-shadow: 0 2px 4px var(--color-primary-shadow);
+}
+.result-item .btn-secondary:hover {
+    background: var(--color-primary-hover);
+    border-color: var(--color-primary-hover);
+}
+/* Иконка кнопки "Скачать" всегда белая (как на "Обработать файл") */
+.result-item .btn-secondary img {
+    filter: brightness(0) invert(1) !important;
+}
+
+/* ===== ИНФОРМАЦИОННЫЕ КАРТОЧКИ ===== */
+.info-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.info-card {
+    background: var(--color-surface);
+    border-radius: var(--border-radius);
+    padding: 1.75rem;
+    border: 1px solid var(--color-border);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+.info-card h4 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--font-size-body);
+    font-weight: 700;
+    color: var(--color-text);
+    margin-bottom: 1rem;
+}
+/* Иконка в заголовке карточки — одного размера с кружками счётчика */
+.info-card h4 .icon-sm {
+    width: 22px;
+    height: 22px;
+    margin-right: 0;
+    flex-shrink: 0;
+}
+.info-card-note { background: var(--color-bg-alt); }
+.instruction-note {
+    color: var(--color-body-text);
+    font-size: var(--font-size-body);
+    line-height: 1.6;
+}
+
+/* Нумерованный список инструкции */
+.instruction-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+.instruction-list {
+    counter-reset: step;
+}
+.instruction-list li {
+    display: flex;
+    gap: 0.85rem;
+    align-items: flex-start;
+    font-size: var(--font-size-body);
+    color: var(--color-body-text);
+    line-height: 1.5;
+    counter-increment: step;
+}
+.instruction-list li::before {
+    content: counter(step);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    background: var(--color-primary);
+    color: #ffffff;
+    border-radius: 50%;
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+.instruction-list strong {
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+/* ===== ФУТЕР ===== */
+.app-footer {
+    text-align: center;
+    padding: 1.25rem;
+    color: var(--color-body-text);
+    font-size: var(--font-size-body);
+    border-top: 1px solid var(--color-border);
+}
+.app-footer a { color: var(--color-primary); text-decoration: none; }
+.app-footer a:hover { text-decoration: underline; }
+
+/* ===== ИСТОРИЯ ===== */
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.history-table-wrapper {
+    overflow-x: auto;
+    border-radius: 10px;
+    border: 1px solid var(--color-border);
+}
+
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--font-size-body);
+}
+
+.history-table th {
+    padding: 12px 16px;
+    text-align: left;
+    background: var(--color-bg);
+    font-weight: 600;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+    border-bottom: 2px solid var(--color-border);
+}
+
+.history-table td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--color-border);
+    vertical-align: middle;
+}
+
+.history-table td:first-child {
+    color: var(--color-text);
+    font-weight: 500;
+}
+
+.history-table td:nth-child(2) {
+    color: var(--color-body-text);
+    font-size: var(--font-size-body);
+}
+
+.history-table tbody tr:last-child td { border-bottom: none; }
+
+.history-table tbody tr:hover { background: var(--color-primary-light); }
+
+/* Статус-бейджи */
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: calc(var(--font-size-body) - 0.05rem);
+    font-weight: 600;
+    white-space: nowrap;
+}
+.status-badge.success    { background: var(--color-success-bg);  color: var(--color-success-text); }
+.status-badge.error      { background: var(--color-error-bg);    color: var(--color-error-text); }
+.status-badge.pending,
+.status-badge.processing { background: var(--color-warning-bg);  color: var(--color-warning-text); }
+
+/* Кнопки действий в таблице */
+.history-table .actions { white-space: nowrap; }
+.history-table .actions .action-btn { margin-right: 4px; }
+.history-table .actions .action-btn:last-child { margin-right: 0; }
+
+.action-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 6px;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    vertical-align: middle;
+}
+.action-btn:hover { background: var(--color-bg-alt); }
+
+.action-btn img {
+    width: 17px;
+    height: 17px;
+    display: block;
+    flex-shrink: 0;
+}
+
+/* Цвет иконки скачать — бирюзовый */
+/* Иконка скачать — бирюзовый цвет #00B5C6 */
+.action-btn.download img {
+    filter: invert(55%) sepia(60%) saturate(600%) hue-rotate(155deg) brightness(95%);
+}
+.action-btn.download:hover img {
+    filter: invert(40%) sepia(80%) saturate(700%) hue-rotate(165deg) brightness(85%);
+}
+/* В тёмной теме — немного ярче */
+[data-theme="dark"] .action-btn.download img {
+    filter: invert(65%) sepia(60%) saturate(500%) hue-rotate(155deg) brightness(105%);
+}
+
+/* Цвет иконки удалить — серый → красный при hover */
+.action-btn.delete img {
+    filter: invert(60%) sepia(10%) saturate(400%) hue-rotate(180deg) brightness(100%);
+}
+.action-btn.delete:hover { background: var(--color-error-bg); }
+.action-btn.delete:hover img {
+    filter: invert(27%) sepia(80%) saturate(1200%) hue-rotate(330deg) brightness(95%);
+}
+
+.empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--color-text-muted);
+}
+
+/* ===== ВКЛАДКИ ===== */
+.tab-content { display: none !important; }
+.tab-content.active { display: block !important; }
+
+/* ===== SVG ИКОНКИ ===== */
+.icon-sm, .icon-lg,
+.status-badge img,
+.result-item img,
+.logo img,
+.btn img {
+    display: inline-block;
+    vertical-align: middle;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+}
+.icon-sm { width: 20px; height: 20px; margin-right: 7px; }
+.icon-lg { width: 52px; height: 52px; }
+.upload-icon { margin-bottom: 12px; margin-right: 0; opacity: 0.6; }
+
+/* В тёмной теме инвертируем нейтральные иконки */
+[data-theme="dark"] .icon-sm,
+[data-theme="dark"] .icon-lg,
+[data-theme="dark"] .upload-icon,
+[data-theme="dark"] .status-badge img,
+[data-theme="dark"] .result-item img,
+[data-theme="dark"] .theme-toggle img {
+    filter: brightness(0) invert(1);
+}
+
+/* Иконки на первичных кнопках всегда белые */
+.btn-primary img { filter: brightness(0) invert(1) !important; }
+
+/* ===== КНОПКА ТЕМЫ ===== */
+.theme-toggle {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    background: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+.theme-toggle:hover {
+    border-color: var(--color-primary);
+    background: var(--color-primary-light);
+    transform: scale(1.05);
+}
+.theme-toggle:active { transform: scale(0.95); }
+
+.theme-icon-sun, .theme-icon-moon {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 22px; height: 22px;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.theme-icon-sun  { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.theme-icon-moon { opacity: 0; transform: translate(-50%, -50%) scale(0.5) rotate(-45deg); }
+[data-theme="dark"] .theme-icon-sun  { opacity: 0; transform: translate(-50%, -50%) scale(0.5) rotate(45deg); }
+[data-theme="dark"] .theme-icon-moon { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+/* ===== АНИМАЦИЯ ЗАГРУЗКИ ===== */
+.loader-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 1.5rem;
+    background: var(--color-bg-alt);
+    border-radius: 12px;
+    border: 1px solid var(--color-border);
+}
+.loader-container.hidden { display: none; }
+
+.spinner {
+    width: 40px; height: 40px;
+    border: 3px solid var(--color-border);
+    border-top-color: var(--color-primary);
+    border-radius: 50%;
+    animation: spin 0.9s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.loader-text {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-body);
+    font-weight: 500;
+    animation: pulse 1.6s ease-in-out infinite;
+}
+@keyframes pulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+
+/* ===== АДАПТИВНОСТЬ ===== */
+@media (max-width: 1024px) {
+    .app-main { padding: 2rem 1.25rem; }
+    .converter-right { display: none; }
+}
+
+@media (max-width: 640px) {
+    .app-header { padding: 1rem; flex-wrap: wrap; gap: 1rem; }
+    .nav-links { width: 100%; justify-content: center; }
+    .app-main { padding: 1.25rem 1rem; }
+    .upload-section { padding: 1.5rem; }
+    .upload-area { padding: 2rem 1rem; }
+    .buttons-row { flex-direction: column; align-items: stretch; }
+    .btn { justify-content: center; }
+}
+
+/* ===== УТИЛИТЫ ===== */
+.hidden { display: none !important; }
+.sr-only {
+    position: absolute; width: 1px; height: 1px;
+    padding: 0; margin: -1px; overflow: hidden;
+    clip: rect(0,0,0,0); border: 0;
+}
+
+/* ============================================================
+   АВТОРИЗАЦИЯ — добавлено для Этапа 3
+   ============================================================ */
+
+/* Левая часть шапки: логотип + имя пользователя рядом */
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/* Имя пользователя — тот же шрифт что "Конвертер" и "История" */
+.user-name {
+    color: var(--color-text);
+    font-size: var(--font-size-h1);
+    font-weight: 500;
+    transition: var(--transition);
+}
+/* Администратор — бирюзовый, как логотип */
+.user-name.is-admin {
+    color: var(--color-primary);
+}
+
+/* Кнопка "Выйти" — 100px, как основной текст */
+.btn-logout {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100px;
+    height: 40px;
+    padding: 0;
+    background: var(--color-primary);
+    color: #ffffff;
+    border: 1px solid var(--color-primary);
+    border-radius: 10px;
+    font-size: var(--font-size-body);
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: var(--transition);
+    white-space: nowrap;
+    flex-shrink: 0;
+    text-align: center;
+}
+.btn-logout:hover {
+    background: var(--color-primary-hover, #0099A8);
+    border-color: var(--color-primary-hover, #0099A8);
+    transform: scale(1.05);
+}
+
+/* Страницы входа и регистрации */
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-bg, #F8FAFC);
+    padding: 1.5rem;
+}
+
+.auth-card {
+    position: relative;
+    background: var(--color-surface, #FFFFFF);
+    border: 1px solid var(--color-border, #E2E8F0);
+    border-radius: var(--border-radius, 12px);
+    padding: 2.5rem;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: var(--shadow-lg, 0 10px 15px -3px rgba(0,0,0,0.1));
+}
+
+.auth-theme-toggle {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+}
+
+.auth-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    font-size: var(--font-size-h1, 1.3rem);
+    font-weight: 700;
+    color: var(--color-primary, #00B5C6);
+    margin-bottom: 1.75rem;
+}
+
+.auth-title {
+    font-size: var(--font-size-h1, 1.3rem);
+    font-weight: 700;
+    color: var(--color-text, #1E293B);
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.auth-message {
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    font-size: var(--font-size-body, 1rem);
+    margin-bottom: 1.25rem;
+    text-align: center;
+    border: 1px solid;
+}
+.auth-message-success {
+    background: var(--color-success-bg, #D1FAE5);
+    color: var(--color-success-text, #065F46);
+    border-color: var(--color-success-border, #6EE7B7);
+}
+.auth-message-error,
+.auth-message-danger {
+    background: var(--color-error-bg, #FEE2E2);
+    color: var(--color-error-text, #991B1B);
+    border-color: var(--color-error-border, #FCA5A5);
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.auth-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.auth-field label {
+    font-size: var(--font-size-body, 1rem);
+    font-weight: 600;
+    color: var(--color-text, #1E293B);
+}
+
+.auth-field input {
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--color-border, #E2E8F0);
+    border-radius: 8px;
+    font-size: var(--font-size-body, 1rem);
+    background: var(--color-bg-alt, #F1F5F9);
+    color: var(--color-text, #1E293B);
+    transition: all 0.2s ease;
+    outline: none;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.auth-field input:focus {
+    border-color: var(--color-primary, #00B5C6);
+    box-shadow: 0 0 0 3px var(--color-primary-light, #E6F9FB);
+}
+
+.auth-btn { width: 100%; margin-top: 0.5rem; }
+
+.auth-switch {
+    text-align: center;
+    margin-top: 1.25rem;
+    font-size: var(--font-size-body, 1rem);
+    color: var(--color-body-text, #475569);
+}
+.auth-switch a {
+    color: var(--color-primary, #00B5C6);
+    text-decoration: none;
+    font-weight: 600;
+}
+.auth-switch a:hover { text-decoration: underline; }
+
+/* Поле пароля с глазиком */
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+.password-wrapper input { padding-right: 2.75rem; width: 100%; }
+
+.eye-toggle {
+    position: absolute;
+    right: 0.6rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.eye-icon {
+    width: 18px;
+    height: 18px;
+    display: block;
+    opacity: 0.6;
+    transition: opacity 0.15s ease;
+}
+.eye-toggle:hover .eye-icon {
+    opacity: 1;
+    filter: invert(47%) sepia(99%) saturate(400%) hue-rotate(155deg) brightness(95%);
+}
+[data-theme="dark"] .eye-icon {
+    filter: brightness(0) invert(1);
+    opacity: 0.6;
+}
+[data-theme="dark"] .eye-toggle:hover .eye-icon {
+    filter: invert(65%) sepia(60%) saturate(500%) hue-rotate(155deg) brightness(105%);
+    opacity: 1;
+}

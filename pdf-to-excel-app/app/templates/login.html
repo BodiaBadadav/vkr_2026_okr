@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход — PDF-to-Excel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script>
+        (function() {
+            var t = localStorage.getItem('theme') ||
+                (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', t);
+        })();
+    </script>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <button id="themeToggle" class="theme-toggle auth-theme-toggle" aria-label="Переключить тему">
+                <img src="{{ url_for('static', filename='img/sun.svg') }}" alt="Светлая тема" class="theme-icon-sun">
+                <img src="{{ url_for('static', filename='img/moon.svg') }}" alt="Тёмная тема" class="theme-icon-moon">
+            </button>
+
+            <div class="auth-logo">
+                <img src="{{ url_for('static', filename='img/logo.svg') }}" alt="PDF-to-Excel" class="icon-sm">
+                <span>PDF-to-Excel</span>
+            </div>
+            <h2 class="auth-title">Вход в систему</h2>
+
+            {% with messages = get_flashed_messages(with_categories=True) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="auth-message auth-message-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST" class="auth-form">
+                <div class="auth-field">
+                    <label for="username">Логин</label>
+                    <input type="text" id="username" name="username"
+                           placeholder="Введите логин" required autofocus>
+                </div>
+                <div class="auth-field">
+                    <label for="password">Пароль</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="password" name="password"
+                               placeholder="Введите пароль" required>
+                        <!-- Пароль скрыт → показываем закрытый глаз -->
+                        <button type="button" class="eye-toggle" data-for="password"
+                                title="Показать/скрыть пароль">
+                            <img src="{{ url_for('static', filename='img/eye-off.svg') }}"
+                                 alt="Показать пароль" class="eye-icon">
+                        </button>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary auth-btn">Войти</button>
+            </form>
+
+            <p class="auth-switch">
+                Нет аккаунта?
+                <a href="{{ url_for('register_page') }}">Зарегистрироваться</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Переключение темы
+        document.getElementById('themeToggle').addEventListener('click', function() {
+            var html = document.documentElement;
+            var next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+        });
+
+        // Глазик с анимацией затухания
+        document.querySelectorAll('.eye-toggle').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                var input = document.getElementById(btn.getAttribute('data-for'));
+                var img = btn.querySelector('img');
+
+                // Затухаем
+                img.style.opacity = '0';
+
+                setTimeout(function() {
+                    // Пока невидима — меняем иконку и состояние поля
+                    if (input.type === 'password') {
+                        // Показываем пароль → открытый глаз
+                        input.type = 'text';
+                        img.src = img.src.replace('eye-off.svg', 'eye.svg');
+                        img.alt = 'Скрыть пароль';
+                    } else {
+                        // Скрываем пароль → закрытый глаз
+                        input.type = 'password';
+                        img.src = img.src.replace('eye.svg', 'eye-off.svg');
+                        img.alt = 'Показать пароль';
+                    }
+                    // Появляемся
+                    img.style.opacity = '';
+                }, 150);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация — PDF-to-Excel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script>
+        (function() {
+            var t = localStorage.getItem('theme') ||
+                (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', t);
+        })();
+    </script>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <button id="themeToggle" class="theme-toggle auth-theme-toggle" aria-label="Переключить тему">
+                <img src="{{ url_for('static', filename='img/sun.svg') }}" alt="Светлая тема" class="theme-icon-sun">
+                <img src="{{ url_for('static', filename='img/moon.svg') }}" alt="Тёмная тема" class="theme-icon-moon">
+            </button>
+
+            <div class="auth-logo">
+                <img src="{{ url_for('static', filename='img/logo.svg') }}" alt="PDF-to-Excel" class="icon-sm">
+                <span>PDF-to-Excel</span>
+            </div>
+            <h2 class="auth-title">Регистрация</h2>
+
+            {% with messages = get_flashed_messages(with_categories=True) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="auth-message auth-message-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST" class="auth-form">
+                <div class="auth-field">
+                    <label for="username">Логин</label>
+                    <input type="text" id="username" name="username"
+                           placeholder="Минимум 3 символа" required autofocus>
+                </div>
+                <div class="auth-field">
+                    <label for="password">Пароль</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="password" name="password"
+                               placeholder="Минимум 6 символов" required>
+                        <button type="button" class="eye-toggle" data-for="password"
+                                title="Показать/скрыть пароль">
+                            <img src="{{ url_for('static', filename='img/eye-off.svg') }}"
+                                 alt="Показать пароль" class="eye-icon">
+                        </button>
+                    </div>
+                </div>
+                <div class="auth-field">
+                    <label for="confirm">Повторите пароль</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="confirm" name="confirm"
+                               placeholder="Повторите пароль" required>
+                        <button type="button" class="eye-toggle" data-for="confirm"
+                                title="Показать/скрыть пароль">
+                            <img src="{{ url_for('static', filename='img/eye-off.svg') }}"
+                                 alt="Показать пароль" class="eye-icon">
+                        </button>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary auth-btn">Создать аккаунт</button>
+            </form>
+
+            <p class="auth-switch">
+                Уже есть аккаунт?
+                <a href="{{ url_for('login_page') }}">Войти</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('themeToggle').addEventListener('click', function() {
+            var html = document.documentElement;
+            var next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+        });
+
+        document.querySelectorAll('.eye-toggle').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                var input = document.getElementById(btn.getAttribute('data-for'));
+                var img = btn.querySelector('img');
+
+                img.style.opacity = '0';
+
+                setTimeout(function() {
+                    if (input.type === 'password') {
+                        input.type = 'text';
+                        img.src = img.src.replace('eye-off.svg', 'eye.svg');
+                        img.alt = 'Скрыть пароль';
+                    } else {
+                        input.type = 'password';
+                        img.src = img.src.replace('eye.svg', 'eye-off.svg');
+                        img.alt = 'Показать пароль';
+                    }
+                    img.style.opacity = '';
+                }, 150);
+            });
+        });
+    </script>
+</body>
+</html>
